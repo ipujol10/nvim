@@ -1,4 +1,9 @@
-require'nvim-treesitter.configs'.setup {
+local treesitter = require("inaki.optional").require("nvim-treesitter.configs")
+if not treesitter then
+	return
+end
+
+treesitter.setup {
 	-- A list of parser names, or "all"
 	ensure_installed = { "c", "lua" },
 

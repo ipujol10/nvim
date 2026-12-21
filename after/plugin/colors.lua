@@ -1,4 +1,9 @@
-require('rose-pine').setup({
+local rose_pine = require("inaki.optional").require("rose-pine")
+if not rose_pine then
+	return
+end
+
+rose_pine.setup({
 	disable_background = true
 })
 

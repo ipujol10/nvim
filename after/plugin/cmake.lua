@@ -1,4 +1,9 @@
-require("cmake-tools").setup {
+local cmake_tools = require("inaki.optional").require("cmake-tools")
+if not cmake_tools then
+    return
+end
+
+cmake_tools.setup {
     cmake_command = "cmake", -- this is used to specify cmake command path
     cmake_regenerate_on_save = true, -- auto generate when save CMakeLists.txt
     cmake_generate_options = { "-DCMAKE_EXPORT_COMPILE_COMMANDS=1" }, -- this will be passed when invoke `CMakeGenerate`

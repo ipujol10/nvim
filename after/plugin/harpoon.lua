@@ -1,5 +1,9 @@
-local mark = require("harpoon.mark")
-local ui = require("harpoon.ui")
+local optional = require("inaki.optional")
+local mark = optional.require("harpoon.mark")
+local ui = optional.require("harpoon.ui")
+if not mark or not ui then
+    return
+end
 
 vim.keymap.set("n", "<leader>a", mark.add_file)
 vim.keymap.set("n", "<C-e>", ui.toggle_quick_menu)

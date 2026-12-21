@@ -1,6 +1,11 @@
 local home = os.getenv("HOME")
 
-local dap = require('dap')
+local optional = require("inaki.optional")
+local dap = optional.require("dap")
+if not dap then
+    return
+end
+
 dap.adapters.cppdbg = {
     id = 'cppdbg',
     type = 'executable',
@@ -70,7 +75,11 @@ dap.configurations.python = {
     },
 }
 
-local vtext = require('nvim-dap-virtual-text')
+local vtext = optional.require("nvim-dap-virtual-text")
+if not vtext then
+    return
+end
+
 vtext.setup {
     enabled = true,                     -- enable this plugin (the default)
     enabled_commands = true,            -- create commands DapVirtualTextEnable, DapVirtualTextDisable, DapVirtualTextToggle, (DapVirtualTextForceRefresh for refreshing when debug adapter did not notify its termination)

@@ -1,4 +1,9 @@
-local lsp = require("lsp-zero")
+local optional = require("inaki.optional")
+local lsp = optional.require("lsp-zero")
+local cmp = optional.require("cmp")
+if not lsp or not cmp then
+	return
+end
 
 lsp.preset("recommended")
 
@@ -11,7 +16,6 @@ lsp.ensure_installed({
 lsp.nvim_workspace()
 
 
-local cmp = require('cmp')
 local cmp_select = {behavior = cmp.SelectBehavior.Select}
 local cmp_mappings = lsp.defaults.cmp_mappings({
 	['<C-p>'] = cmp.mapping.select_prev_item(cmp_select),

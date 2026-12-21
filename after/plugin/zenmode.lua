@@ -1,11 +1,16 @@
+local zen_mode = require("inaki.optional").require("zen-mode")
+if not zen_mode then
+    return
+end
+
 vim.keymap.set("n", "<leader>zz", function()
-    require("zen-mode").setup {
+    zen_mode.setup {
         window = {
             width = 90,
             options = { }
         },
     }
-    require("zen-mode").toggle()
+    zen_mode.toggle()
     vim.wo.wrap = false
     vim.wo.number = true
     vim.wo.rnu = true
@@ -14,13 +19,13 @@ end)
 
 
 vim.keymap.set("n", "<leader>zZ", function()
-    require("zen-mode").setup {
+    zen_mode.setup {
         window = {
             width = 80,
             options = { }
         },
     }
-    require("zen-mode").toggle()
+    zen_mode.toggle()
     vim.wo.wrap = false
     vim.wo.number = false
     vim.wo.rnu = false
