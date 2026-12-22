@@ -49,7 +49,14 @@ require("lazy").setup({
     "theprimeagen/refactoring.nvim",
     "mbbill/undotree",
     "tpope/vim-fugitive",
-    "nvim-treesitter/nvim-treesitter-context",
+    {
+        "nvim-treesitter/nvim-treesitter-context",
+        opts = {
+            on_attach = function(bufnr)
+                return vim.bo[bufnr].filetype ~= "markdown"
+            end,
+        },
+    },
     {
         "neovim/nvim-lspconfig",
         dependencies = {

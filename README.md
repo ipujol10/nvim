@@ -77,8 +77,9 @@ LSP servers are installed through Mason. Rust gets diagnostics, completion,
 navigation, and code actions; TypeScript gets the same when Node.js and `npm`
 are available and its server is installed.
 Completion suggestions appear while typing; LuaSnip provides snippet support.
-Tree-sitter highlighting is enabled for C and Lua, and Treesitter Context shows
-the current code context; install another parser with `:TSInstall <language>`.
+Tree-sitter highlighting is enabled for C and Lua. Treesitter Context shows the
+current code context in supported code buffers; it is disabled for Markdown.
+Install another parser with `:TSInstall <language>`.
 
 | Mapping | Action |
 | --- | --- |
