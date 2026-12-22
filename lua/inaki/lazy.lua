@@ -51,10 +51,8 @@ require("lazy").setup({
     "tpope/vim-fugitive",
     "nvim-treesitter/nvim-treesitter-context",
     {
-        "VonHeikemen/lsp-zero.nvim",
-        branch = "v1.x",
+        "neovim/nvim-lspconfig",
         dependencies = {
-            "neovim/nvim-lspconfig",
             "williamboman/mason.nvim",
             "williamboman/mason-lspconfig.nvim",
             "hrsh7th/nvim-cmp",

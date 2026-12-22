@@ -4,18 +4,18 @@ Personal Neovim configuration, written in Lua.
 
 ## Requirements
 
-- Neovim 0.8.0 or newer
+- Neovim 0.11.0 or newer
 - Git
 - Internet access for the initial plugin installation
 
-Mason installs the configured TypeScript (`ts_ls`) and Rust (`rust_analyzer`)
-language servers; Node.js with `npm` is required to install and run the
-TypeScript server. Other optional features need their own tools: a C compiler
-for Tree-sitter parsers, CMake and a C++ toolchain for CMake projects, `black`
-for Python formatting, `tmux-sessionizer` for its shortcut, and `colcon` for
-the ROS build shortcut. Debugging needs debugpy for Python and the configured
-cpptools adapter at `/opt/cpptools/extension/debugAdapters/bin/OpenDebugAD7`
-for C++.
+Mason installs the configured Rust (`rust_analyzer`) language server. The
+TypeScript server (`ts_ls`) is installed when Node.js and `npm` are available
+in Neovim's `PATH`; otherwise it is skipped with a warning. Other optional
+features need their own tools: a C compiler for Tree-sitter parsers, CMake and
+a C++ toolchain for CMake projects, `black` for Python formatting,
+`tmux-sessionizer` for its shortcut, and `colcon` for the ROS build shortcut.
+Debugging needs debugpy for Python and the configured cpptools adapter at
+`/opt/cpptools/extension/debugAdapters/bin/OpenDebugAD7` for C++.
 
 ## Fresh installation
 
@@ -73,8 +73,9 @@ noted.
 
 ### Language tools
 
-LSP servers are installed through Mason. TypeScript and Rust get diagnostics,
-completion, navigation, and code actions when their servers are available.
+LSP servers are installed through Mason. Rust gets diagnostics, completion,
+navigation, and code actions; TypeScript gets the same when Node.js and `npm`
+are available and its server is installed.
 Completion suggestions appear while typing; LuaSnip provides snippet support.
 Tree-sitter highlighting is enabled for C and Lua, and Treesitter Context shows
 the current code context; install another parser with `:TSInstall <language>`.
