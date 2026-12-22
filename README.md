@@ -8,9 +8,14 @@ Personal Neovim configuration, written in Lua.
 - Git
 - Internet access for the initial plugin installation
 
-Some optional features also need external tools. For example, LSP servers are
-installed through Mason, while CMake, Python debugging, and C++ debugging need
-their respective command-line tools and debug adapters.
+Mason installs the configured TypeScript (`ts_ls`) and Rust (`rust_analyzer`)
+language servers; Node.js with `npm` is required to install and run the
+TypeScript server. Other optional features need their own tools: a C compiler
+for Tree-sitter parsers, CMake and a C++ toolchain for CMake projects, `black`
+for Python formatting, `tmux-sessionizer` for its shortcut, and `colcon` for
+the ROS build shortcut. Debugging needs debugpy for Python and the configured
+cpptools adapter at `/opt/cpptools/extension/debugAdapters/bin/OpenDebugAD7`
+for C++.
 
 ## Fresh installation
 
@@ -33,6 +38,96 @@ their respective command-line tools and debug adapters.
    unavailable plugins are skipped so you can complete plugin installation.
 
 To update plugins later, run `:Lazy sync` again.
+
+If Tree-sitter was already installed from its incompatible `main` branch, run
+`:Lazy update nvim-treesitter` once and restart Neovim.
+
+## Features and key mappings
+
+The leader key is **Space**. Mappings below are mostly in normal mode unless
+noted.
+
+### Navigation and editing
+
+| Mapping | Action |
+| --- | --- |
+| `<leader>pv` | Open the file explorer |
+| `<C-d>` / `<C-u>` | Scroll down/up half a page and keep the cursor centered |
+| `J` / `K` in visual mode | Move the selected lines down/up |
+| `<leader>y` / `<leader>Y` | Yank to the system clipboard (selection / line) |
+| `<leader>p` in visual mode | Replace selection without overwriting the yank register |
+| `<leader>d` | Delete without overwriting the yank register |
+| `<leader>s` | Start a current-buffer substitution for the word under the cursor |
+| `<leader><leader>` | Source (reload) the current file |
+| `<leader>u` | Toggle UndoTree |
+| `<leader>zz` / `<leader>zZ` | Toggle Zen Mode with line numbers / without line numbers |
+
+### Search (Telescope)
+
+| Mapping | Action |
+| --- | --- |
+| `<leader>pf` | Find files |
+| `<C-p>` | Find Git-tracked files |
+| `<leader>ps` | Search text (enter a search term when prompted) |
+| `<leader>vh` | Search Neovim help tags |
+
+### Language tools
+
+LSP servers are installed through Mason. TypeScript and Rust get diagnostics,
+completion, navigation, and code actions when their servers are available.
+Completion suggestions appear while typing; LuaSnip provides snippet support.
+Tree-sitter highlighting is enabled for C and Lua, and Treesitter Context shows
+the current code context; install another parser with `:TSInstall <language>`.
+
+| Mapping | Action |
+| --- | --- |
+| `gd` | Go to definition |
+| `K` | Show symbol hover information |
+| `<leader>vws` | Search workspace symbols |
+| `<leader>vd` | Show the diagnostic under the cursor |
+| `[d` / `]d` | Go to the previous/next diagnostic |
+| `<leader>vca` | Show code actions |
+| `<leader>vrr` | Find references |
+| `<leader>vrn` | Rename symbol |
+| `<C-h>` in insert mode | Show signature help |
+| `<leader>f` | Format the current buffer using its LSP server |
+| `<leader>xq` | Open the quickfix list in Trouble |
+| `<leader>ri` in visual mode | Inline the selected variable (refactoring.nvim) |
+
+### Git and file lists
+
+- `<leader>gs` opens the Fugitive Git status view. In that view, `<leader>p`
+  pushes, `<leader>P` pulls with rebase, and `<leader>t` starts an upstream
+  push command.
+- `<leader>a` adds the current file to Harpoon; `<C-e>` opens its file list.
+  Use `<C-h>`, `<C-t>`, `<C-n>`, or `<C-s>` to jump to Harpoon slots 1–4.
+- Vim Surround uses its usual `ys`, `ds`, and `cs` mappings to add, delete, or
+  change surrounding characters.
+
+### CMake and debugging
+
+In a CMake project, use `<leader>cg` to generate, `<leader>cx` to clean and
+generate, `<leader>cb` to build, `<leader>cr` to run, and `<leader>cd` to
+debug. `<leader>cy`, `<leader>ct`, and `<leader>cl` select the build type,
+build target, and launch target. `<leader>co` / `<leader>cc` open/close the
+CMake console; `<leader>ci`, `<leader>cn`, and `<leader>cs` install, clean,
+and stop.
+
+For DAP debugging, `<F5>` toggles a breakpoint; `<A-h>` continues, `<A-i>`
+steps into, `<A-j>` steps over, and `<A-o>` steps out. `<A-k>` evaluates the
+expression under the cursor. DAP Virtual Text displays variable values inline.
+Python and C++ require the adapters noted above.
+`<leader>blk` runs `black` on the current Python file, and `<C-C>` runs the
+configured `colcon` build command.
+
+### Other
+
+- Cloak masks values in `.env*`, `wrangler.toml`, and `.dev.vars` files while
+  editing; it does not encrypt or change the files.
+- The Rose Pine colorscheme is enabled with a transparent background. Clipboard
+  mappings use Neovim's system clipboard, which requires an OS clipboard tool.
+- `<C-f>` opens a tmux window running `tmux-sessionizer`.
+- `<leader>x` adds executable permission to the current file.
 
 ## Configuration layout
 

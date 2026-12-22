@@ -42,12 +42,9 @@ require("lazy").setup({
     },
     {
         "nvim-treesitter/nvim-treesitter",
-        build = function()
-            local update = require("nvim-treesitter.install").update({ with_sync = true })
-            update()
-        end,
+        branch = "master",
+        build = ":TSUpdate",
     },
-    "nvim-treesitter/playground",
     "theprimeagen/harpoon",
     "theprimeagen/refactoring.nvim",
     "mbbill/undotree",
@@ -73,10 +70,6 @@ require("lazy").setup({
     "folke/zen-mode.nvim",
     "laytan/cloak.nvim",
     "tpope/vim-surround",
-    {
-        "neoclide/coc.nvim",
-        branch = "release",
-    },
     "mfussenegger/nvim-dap",
     "Civitasv/cmake-tools.nvim",
     "theHamsta/nvim-dap-virtual-text",
