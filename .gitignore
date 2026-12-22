@@ -42,6 +42,3 @@ luac.out
 # Plugin folder
 plugin
 !after/plugin
-
-# Lazy versions
-lazy-lock.json

@@ -60,7 +60,6 @@ noted.
 | `<leader>s` | Start a current-buffer substitution for the word under the cursor |
 | `<leader><leader>` | Source (reload) the current file |
 | `<leader>u` | Toggle UndoTree |
-| `<leader>zz` / `<leader>zZ` | Toggle Zen Mode with line numbers / without line numbers |
 
 ### Search (Telescope)
 
@@ -76,7 +75,8 @@ noted.
 LSP servers are installed through Mason. Rust gets diagnostics, completion,
 navigation, and code actions; TypeScript gets the same when Node.js and `npm`
 are available and its server is installed.
-Completion suggestions appear while typing; LuaSnip provides snippet support.
+Completion suggestions appear while typing; LuaSnip expands LSP-provided
+snippets.
 Tree-sitter highlighting is enabled for C and Lua. Treesitter Context shows the
 current code context in supported code buffers; it is disabled for Markdown.
 Install another parser with `:TSInstall <language>`.
@@ -130,6 +130,53 @@ configured `colcon` build command.
   mappings use Neovim's system clipboard, which requires an OS clipboard tool.
 - `<C-f>` opens a tmux window running `tmux-sessionizer`.
 - `<leader>x` adds executable permission to the current file.
+
+## Plugin inventory
+
+`lazy.nvim` manages and installs the plugins below. Items marked as dependencies
+are loaded to support another plugin rather than providing a separate command.
+
+### Navigation, editing, and display
+
+| Plugin | Purpose |
+| --- | --- |
+| `lazy.nvim` | Installs, updates, and removes the configured plugins. |
+| `telescope.nvim` | Find files, Git files, text, and Neovim help tags. |
+| `plenary.nvim` | Dependency used by Telescope. |
+| `rose-pine` | Colorscheme, configured with a transparent background. |
+| `trouble.nvim` | Opens the quickfix list in a diagnostic list window. |
+| `nvim-treesitter` | Parses code and provides syntax highlighting; C and Lua parsers are configured. |
+| `nvim-treesitter-context` | Shows enclosing code context; disabled for Markdown buffers. |
+| `harpoon` | Mark files for quick navigation between project files. |
+| `refactoring.nvim` | Provides the visual-mode inline-variable refactoring. |
+| `undotree` | Browse and restore the undo history. |
+| `vim-fugitive` | Git status and push/pull commands inside Neovim. |
+| `vim-surround` | Add, change, and delete surrounding characters with `ys`, `cs`, and `ds`. |
+| `cloak.nvim` | Masks matching values in `.env*`, `wrangler.toml`, and `.dev.vars` while editing. |
+
+### Language servers and completion
+
+| Plugin | Purpose |
+| --- | --- |
+| `nvim-lspconfig` | Supplies server definitions for Neovim's native LSP API. |
+| `mason.nvim` | Installs language servers. |
+| `mason-lspconfig.nvim` | Connects Mason to Neovim's LSP configurations. |
+| `nvim-cmp` | Completion menu. |
+| `cmp-nvim-lsp` | LSP completion source and client capabilities. |
+| `cmp-buffer` | Completion from words in the current buffer. |
+| `cmp-path` | Filesystem path completion. |
+| `cmp-nvim-lua` | Completion for Neovim Lua APIs. |
+| `cmp_luasnip` | Makes LuaSnip snippets available to the completion menu. |
+| `LuaSnip` | Expands snippets supplied by language servers. |
+
+### Debugging and project tools
+
+| Plugin | Purpose |
+| --- | --- |
+| `nvim-dap` | Debug Adapter Protocol support, configured for C++ and Python. |
+| `nvim-dap-virtual-text` | Displays variable values inline while debugging; uses Tree-sitter parsers. |
+| `cmake-tools.nvim` | Generate, build, run, and debug CMake projects. |
+| `nvim-config-local` | Loads trusted project-local Neovim config files; review them before allowing execution. |
 
 ## Configuration layout
 
