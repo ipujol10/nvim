@@ -58,8 +58,16 @@ noted.
 | `<leader>p` in visual mode | Replace selection without overwriting the yank register |
 | `<leader>d` | Delete without overwriting the yank register |
 | `<leader>s` | Start a current-buffer substitution for the word under the cursor |
-| `<leader><leader>` | Source (reload) the current file |
+| `<leader><leader>` | Source the current Lua or Vimscript file |
 | `<leader>u` | Toggle UndoTree |
+
+To move between windows, press `<C-w>` followed by:
+
+| Key | Action |
+| --- | --- |
+| `p` | Switch to the previously active window |
+| `w` | Cycle to the next window |
+| `h` / `j` / `k` / `l` | Move to the window left / below / above / right |
 
 ### Search (Telescope)
 

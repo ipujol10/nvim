@@ -35,8 +35,20 @@ vim.keymap.set("n", "<leader>s", [[:%s/\<<C-r><C-w>\>/<C-r><C-w>/gI<Left><Left><
 vim.keymap.set("n", "<leader>x", "<cmd>!chmod +x %<CR>", { silent = true })
 
 vim.keymap.set("n", "<leader><leader>", function()
-    vim.cmd("so")
-end)
+    local filename = vim.api.nvim_buf_get_name(0)
+    if filename == "" then
+        vim.notify("Cannot source an unnamed buffer", vim.log.levels.WARN)
+        return
+    end
+
+    if vim.bo.filetype == "lua" then
+        vim.cmd.luafile({ args = { filename } })
+    elseif vim.bo.filetype == "vim" then
+        vim.cmd.source({ args = { filename } })
+    else
+        vim.notify("Only Lua and Vimscript files can be sourced", vim.log.levels.WARN)
+    end
+end, { desc = "Source current Lua or Vimscript file" })
 
 -- Debug
 vim.keymap.set({ "n", "t" }, "<A-o>",function() require "dap".step_out() end,
