@@ -60,6 +60,9 @@ noted.
 | `<leader>s` | Start a current-buffer substitution for the word under the cursor |
 | `<leader><leader>` | Source the current Lua or Vimscript file |
 | `<leader>u` | Toggle UndoTree |
+| `<C-c>` in insert mode | Return to normal mode |
+| `<C-k>` / `<C-j>` | Go to the next/previous quickfix item |
+| `<leader>k` / `<leader>j` | Go to the next/previous location-list item |
 
 To move between windows, press `<C-w>` followed by:
 
@@ -83,6 +86,7 @@ To move between windows, press `<C-w>` followed by:
 LSP servers are installed through Mason. Rust gets diagnostics, completion,
 navigation, and code actions; TypeScript gets the same when Node.js and `npm`
 are available and its server is installed.
+LSP-specific actions require an LSP server attached to the current buffer.
 Completion suggestions appear while typing; LuaSnip expands LSP-provided
 snippets.
 Tree-sitter highlighting is enabled for C and Lua. Treesitter Context shows the
@@ -116,7 +120,8 @@ Install another parser with `:TSInstall <language>`.
 
 ### CMake and debugging
 
-In a CMake project, use `<leader>cg` to generate, `<leader>cx` to clean and
+In a CMake project, use `<leader>cp` to change the working directory to the
+current file's directory. Use `<leader>cg` to generate, `<leader>cx` to clean and
 generate, `<leader>cb` to build, `<leader>cr` to run, and `<leader>cd` to
 debug. `<leader>cy`, `<leader>ct`, and `<leader>cl` select the build type,
 build target, and launch target. `<leader>co` / `<leader>cc` open/close the
